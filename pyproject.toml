@@ -1,0 +1,35 @@
+# Development settings for the Nortif Home Assistant integration (custom_components/nortif).
+# Home Assistant installs the integration from custom_components; this file is not a Python package definition.
+
+[project]
+name = "nortif-home-assistant"
+version = "0.1.0"
+description = "Home Assistant integration for Nortif antenna rotators"
+license = "Apache-2.0"
+requires-python = ">=3.14"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+  "E", "F", "W", # pycodestyle, pyflakes
+  "I",           # import order
+  "UP",          # pyupgrade
+  "B",           # bugbear
+  "ASYNC",       # async pitfalls
+  "SIM",         # simplify
+  "RUF",         # ruff
+  "D",           # docstrings
+  "PL",          # pylint subset
+]
+ignore = ["D203", "D213", "PLR0913"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

@@ -1,0 +1,12 @@
+{
+  "domain": "nortif",
+  "name": "Nortif",
+  "codeowners": ["@JGAguado"],
+  "config_flow": false,
+  "documentation": "https://github.com/Nortif/nortif_home-assistant",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/Nortif/nortif_home-assistant/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

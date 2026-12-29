@@ -1,0 +1,52 @@
+# This is a PUBLIC repository (Nortif/nortif_home-assistant). Only the integration, the card source, their tests
+# and user-facing files are published. Development artifacts stay local.
+
+# Agent and development artifacts
+CLAUDE.md
+**/CLAUDE.md
+AGENTS.md
+**/AGENTS.md
+.claude/
+.cursor/
+.aider*
+backlog/
+TASKS.md
+notes/
+drafts/
+*.draft.md
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc
+secrets.yaml
+
+# Dependencies and build output
+node_modules/
+coverage/
+# Built card: made by `pnpm build` and in the release zip, never committed
+custom_components/nortif/frontend/
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local Home Assistant configuration for manual tests
+.ha/
+config/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,23 @@
+{
+  "name": "nortif-home-assistant-card",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Source of the Nortif antenna card, bundled with the Nortif Home Assistant integration",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "typescript": "7.0.2",
+    "vite": "8.4.6"
+  },
+  "packageManager": "pnpm@12.21.0"
+}
