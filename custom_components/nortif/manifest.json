@@ -2,7 +2,7 @@
   "domain": "nortif",
   "name": "Nortif",
   "codeowners": ["@JGAguado"],
-  "config_flow": false,
+  "config_flow": true,
   "documentation": "https://github.com/Nortif/nortif_home-assistant",
   "integration_type": "hub",
   "iot_class": "cloud_push",

@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Nortif Control",
+        "description": "Paste a personal API token from Nortif Control (**Settings → API**, [open API tokens]({tokens_page})). Choose **Read only** to monitor, or **Read and control** to also move the antenna.",
+        "data": {
+          "token": "API token"
+        },
+        "data_description": {
+          "token": "Starts with nt_. Home Assistant keeps it in its own storage."
+        }
+      },
+      "stations": {
+        "title": "Choose stations",
+        "description": "Each Drive of the chosen stations becomes a device.",
+        "data": {
+          "stations": "Stations"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API token",
+        "description": "The API token of {name} no longer works: it was revoked or has expired. Paste a new token from Nortif Control ([open API tokens]({tokens_page})).",
+        "data": {
+          "token": "API token"
+        },
+        "data_description": {
+          "token": "Starts with nt_. Home Assistant keeps it in its own storage."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The token is not valid. Check that you copied all of it, and that it was not revoked.",
+      "cannot_connect": "Cannot reach Nortif Control. Check the internet connection of Home Assistant and try again.",
+      "rate_limited": "Too many requests. Wait a minute and try again.",
+      "no_stations": "This token cannot read any station. Create a token for at least one station.",
+      "no_station_chosen": "Choose at least one station.",
+      "unknown": "Something went wrong. Try again."
+    },
+    "abort": {
+      "already_configured": "This token is already set up.",
+      "reauth_successful": "The new token works."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stations",
+        "description": "Choose the stations whose Drives appear in Home Assistant.",
+        "data": {
+          "stations": "Stations"
+        }
+      }
+    },
+    "error": {
+      "no_station_chosen": "Choose at least one station."
+    },
+    "abort": {
+      "invalid_auth": "The token is not valid. Check that you copied all of it, and that it was not revoked.",
+      "cannot_connect": "Cannot reach Nortif Control. Check the internet connection of Home Assistant and try again.",
+      "rate_limited": "Too many requests. Wait a minute and try again.",
+      "unknown": "Something went wrong. Try again."
+    }
+  }
+}

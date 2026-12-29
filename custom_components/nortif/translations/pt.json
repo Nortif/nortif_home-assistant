@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ligar ao Nortif Control",
+        "description": "Colar um token de API pessoal do Nortif Control (**Definições → API**, [abrir os tokens de API]({tokens_page})). Escolher **Só leitura** para monitorizar, ou **Leitura e controlo** para também mover a antena.",
+        "data": {
+          "token": "Token da API"
+        },
+        "data_description": {
+          "token": "Começa por nt_. O Home Assistant guarda-o no seu próprio armazenamento."
+        }
+      },
+      "stations": {
+        "title": "Escolher estações",
+        "description": "Cada Drive das estações escolhidas passa a ser um dispositivo.",
+        "data": {
+          "stations": "Estações"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Novo token da API",
+        "description": "O token da API de {name} deixou de funcionar: foi revogado ou expirou. Colar um novo token do Nortif Control ([abrir os tokens de API]({tokens_page})).",
+        "data": {
+          "token": "Token da API"
+        },
+        "data_description": {
+          "token": "Começa por nt_. O Home Assistant guarda-o no seu próprio armazenamento."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "O token não é válido. Verificar se foi copiado por inteiro e se não foi revogado.",
+      "cannot_connect": "Não é possível contactar o Nortif Control. Verificar a ligação à internet do Home Assistant e tentar de novo.",
+      "rate_limited": "Demasiados pedidos. Aguardar um minuto e tentar de novo.",
+      "no_stations": "Este token não consegue ler nenhuma estação. Criar um token para pelo menos uma estação.",
+      "no_station_chosen": "Escolher pelo menos uma estação.",
+      "unknown": "Ocorreu um erro. Tentar de novo."
+    },
+    "abort": {
+      "already_configured": "Este token já está configurado.",
+      "reauth_successful": "O novo token funciona."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Estações",
+        "description": "Escolher as estações cujos Drives aparecem no Home Assistant.",
+        "data": {
+          "stations": "Estações"
+        }
+      }
+    },
+    "error": {
+      "no_station_chosen": "Escolher pelo menos uma estação."
+    },
+    "abort": {
+      "invalid_auth": "O token não é válido. Verificar se foi copiado por inteiro e se não foi revogado.",
+      "cannot_connect": "Não é possível contactar o Nortif Control. Verificar a ligação à internet do Home Assistant e tentar de novo.",
+      "rate_limited": "Demasiados pedidos. Aguardar um minuto e tentar de novo.",
+      "unknown": "Ocorreu um erro. Tentar de novo."
+    }
+  }
+}

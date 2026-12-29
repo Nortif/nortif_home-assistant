@@ -24,12 +24,17 @@ select = [
   "D",           # docstrings
   "PL",          # pylint subset
 ]
-ignore = ["D203", "D213", "PLR0913"]
+ignore = ["D203", "D213", "D401", "PLR0913"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["PLR2004"]
+"tests/**" = ["PLR2004", "ASYNC109", "ASYNC110", "SLF001"]
+
+[tool.ruff.lint.pylint]
+max-branches = 15
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+# A test that hangs fails instead of blocking CI.
+timeout = 60

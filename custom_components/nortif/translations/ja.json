@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nortif Control に接続",
+        "description": "Nortif Control の個人用 API トークンを貼り付けてください（**設定 → API**、[API トークンを開く]({tokens_page})）。監視だけなら **閲覧のみ**、アンテナも動かすなら **閲覧と操作** を選びます。",
+        "data": {
+          "token": "API トークン"
+        },
+        "data_description": {
+          "token": "nt_ で始まります。Home Assistant が自身のストレージに保存します。"
+        }
+      },
+      "stations": {
+        "title": "ステーションを選択",
+        "description": "選んだステーションの各 Drive がデバイスになります。",
+        "data": {
+          "stations": "ステーション"
+        }
+      },
+      "reauth_confirm": {
+        "title": "新しい API トークン",
+        "description": "{name} の API トークンが使えなくなりました（取り消されたか、期限が切れています）。Nortif Control の新しいトークンを貼り付けてください（[API トークンを開く]({tokens_page})）。",
+        "data": {
+          "token": "API トークン"
+        },
+        "data_description": {
+          "token": "nt_ で始まります。Home Assistant が自身のストレージに保存します。"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "トークンが無効です。すべてコピーしたか、取り消されていないかを確認してください。",
+      "cannot_connect": "Nortif Control に接続できません。Home Assistant のインターネット接続を確認して、もう一度お試しください。",
+      "rate_limited": "リクエストが多すぎます。1 分待ってから、もう一度お試しください。",
+      "no_stations": "このトークンで読めるステーションがありません。少なくとも 1 つのステーションのトークンを作成してください。",
+      "no_station_chosen": "少なくとも 1 つのステーションを選んでください。",
+      "unknown": "問題が発生しました。もう一度お試しください。"
+    },
+    "abort": {
+      "already_configured": "このトークンはすでに設定されています。",
+      "reauth_successful": "新しいトークンが使えます。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ステーション",
+        "description": "Home Assistant に Drive を表示するステーションを選びます。",
+        "data": {
+          "stations": "ステーション"
+        }
+      }
+    },
+    "error": {
+      "no_station_chosen": "少なくとも 1 つのステーションを選んでください。"
+    },
+    "abort": {
+      "invalid_auth": "トークンが無効です。すべてコピーしたか、取り消されていないかを確認してください。",
+      "cannot_connect": "Nortif Control に接続できません。Home Assistant のインターネット接続を確認して、もう一度お試しください。",
+      "rate_limited": "リクエストが多すぎます。1 分待ってから、もう一度お試しください。",
+      "unknown": "問題が発生しました。もう一度お試しください。"
+    }
+  }
+}

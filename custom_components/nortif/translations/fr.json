@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Se connecter à Nortif Control",
+        "description": "Collez un jeton d’API personnel de Nortif Control (**Paramètres → API**, [ouvrir les jetons d’API]({tokens_page})). Choisissez **Lecture seule** pour surveiller, ou **Lecture et commande** pour aussi déplacer l’antenne.",
+        "data": {
+          "token": "Jeton d’API"
+        },
+        "data_description": {
+          "token": "Commence par nt_. Home Assistant le conserve dans son propre stockage."
+        }
+      },
+      "stations": {
+        "title": "Choisir les stations",
+        "description": "Chaque Drive des stations choisies devient un appareil.",
+        "data": {
+          "stations": "Stations"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouveau jeton d’API",
+        "description": "Le jeton d’API de {name} ne fonctionne plus : il a été révoqué ou a expiré. Collez un nouveau jeton de Nortif Control ([ouvrir les jetons d’API]({tokens_page})).",
+        "data": {
+          "token": "Jeton d’API"
+        },
+        "data_description": {
+          "token": "Commence par nt_. Home Assistant le conserve dans son propre stockage."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Le jeton n’est pas valide. Vérifiez que vous l’avez copié en entier et qu’il n’a pas été révoqué.",
+      "cannot_connect": "Impossible de joindre Nortif Control. Vérifiez la connexion internet de Home Assistant et réessayez.",
+      "rate_limited": "Trop de requêtes. Attendez une minute et réessayez.",
+      "no_stations": "Ce jeton ne peut lire aucune station. Créez un jeton pour au moins une station.",
+      "no_station_chosen": "Choisissez au moins une station.",
+      "unknown": "Une erreur s’est produite. Réessayez."
+    },
+    "abort": {
+      "already_configured": "Ce jeton est déjà configuré.",
+      "reauth_successful": "Le nouveau jeton fonctionne."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stations",
+        "description": "Choisissez les stations dont les Drives apparaissent dans Home Assistant.",
+        "data": {
+          "stations": "Stations"
+        }
+      }
+    },
+    "error": {
+      "no_station_chosen": "Choisissez au moins une station."
+    },
+    "abort": {
+      "invalid_auth": "Le jeton n’est pas valide. Vérifiez que vous l’avez copié en entier et qu’il n’a pas été révoqué.",
+      "cannot_connect": "Impossible de joindre Nortif Control. Vérifiez la connexion internet de Home Assistant et réessayez.",
+      "rate_limited": "Trop de requêtes. Attendez une minute et réessayez.",
+      "unknown": "Une erreur s’est produite. Réessayez."
+    }
+  }
+}
