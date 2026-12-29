@@ -10,7 +10,8 @@
     "experimentalDecorators": false,
     "useDefineForClassFields": false,
     "skipLibCheck": true,
-    "types": []
+    "types": [],
+    "resolveJsonModule": true
   },
   "include": ["card/src/**/*.ts", "vite.config.ts"]
 }

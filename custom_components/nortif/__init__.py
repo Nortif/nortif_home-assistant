@@ -11,10 +11,12 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
 from .api import NortifClient
+from .card import async_register_card
 from .config_flow import user_agent
 from .const import CONF_STATIONS, CONF_TOKEN, DOMAIN
 from .coordinator import NortifConfigEntry, NortifRuntimeData, NortifStationCoordinator
 from .services import async_setup_services
+from .websocket import async_setup_websocket
 
 # Set up from the UI only (Settings > Devices & services), never from configuration.yaml.
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -23,8 +25,10 @@ PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.S
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Register the actions."""
+    """Register the actions, the card's commands and the card."""
     async_setup_services(hass)
+    async_setup_websocket(hass)
+    await async_register_card(hass)
     return True
 
 

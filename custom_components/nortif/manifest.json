@@ -1,6 +1,7 @@
 {
   "domain": "nortif",
   "name": "Nortif",
+  "after_dependencies": ["frontend", "http"],
   "codeowners": ["@JGAguado"],
   "config_flow": true,
   "documentation": "https://github.com/Nortif/nortif_home-assistant",

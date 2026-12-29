@@ -9,13 +9,22 @@
     "build": "vite build",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test \"card/test/**/*.test.ts\""
   },
   "dependencies": {
-    "lit": "3.3.3"
+    "d3-geo": "3.1.2",
+    "lit": "3.3.3",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
+    "@types/d3-geo": "3.1.1",
+    "@types/geojson": "7946.0.16",
+    "@types/node": "24.10.4",
+    "@types/topojson-client": "3.1.5",
+    "@types/topojson-specification": "1.0.5",
     "typescript": "7.0.2",
     "vite": "8.4.6"
   },

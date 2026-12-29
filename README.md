@@ -68,6 +68,26 @@ Or by hand:
 
 Each Nortif Drive becomes a device with its rotators. The antenna card is added to your dashboards automatically: edit a dashboard, choose **Add card** and pick **Nortif antenna**.
 
+## Antenna card
+
+The **Nortif antenna** card shows a Drive like Nortif Control: the antenna (solid blue) and its target (dashed green) on a polar map centred on your station, with the night side, or on a compass rose, and the elevation on its gauge.
+
+- **Point the antenna:** click or drag on the map or on the elevation gauge; the move is sent when you release.
+- **Type a bearing:** enter an azimuth, an elevation or both, and choose **Go**. While a rotator moves, the button is **Stop**.
+- **Presets:** one button per preset of the Drive; the preset the antenna is at is marked.
+
+Add it from the card picker, or in YAML:
+
+```yaml
+type: custom:nortif-antenna-card
+device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+view: globe # or rose
+show_presets: true
+title: Tower # optional; the Drive's name by default
+```
+
+The card follows Home Assistant's language and its light or dark theme.
+
 ## Entities
 
 Every Drive gets these entities. Rotators are named by their role in Nortif Control: **Azimuth** and **Elevation**, or the rotator's own name when a Drive has two rotators with the same role.

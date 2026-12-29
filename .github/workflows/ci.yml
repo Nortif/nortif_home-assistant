@@ -63,6 +63,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm test
       - run: pnpm build
       - name: The bundle exists and defines the card
         run: grep -q "nortif-antenna-card" custom_components/nortif/frontend/nortif-card.js
