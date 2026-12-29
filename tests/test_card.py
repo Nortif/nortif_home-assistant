@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -78,7 +79,9 @@ async def test_card_served_and_loaded(hass: HomeAssistant, tmp_path: Path) -> No
         await card.async_register_card(hass)
     (config,) = http.async_register_static_paths.call_args.args[0]
     assert (config.url_path, config.path, config.cache_headers) == ("/nortif_static", str(tmp_path), False)
-    add_js.assert_called_once_with(hass, "/nortif_static/nortif-card.js?v=0.1.0")
+    manifest = Path(card.__file__).with_name("manifest.json")
+    version = json.loads(manifest.read_text(encoding="utf-8"))["version"]
+    add_js.assert_called_once_with(hass, f"/nortif_static/nortif-card.js?v={version}")
 
 
 async def test_card_missing(hass: HomeAssistant, tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:

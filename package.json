@@ -1,6 +1,6 @@
 {
   "name": "nortif-home-assistant-card",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Source of the Nortif antenna card, bundled with the Nortif Home Assistant integration",
   "license": "Apache-2.0",

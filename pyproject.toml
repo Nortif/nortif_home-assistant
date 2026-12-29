@@ -3,7 +3,7 @@
 
 [project]
 name = "nortif-home-assistant"
-version = "0.1.0"
+version = "0.1.1"
 description = "Home Assistant integration for Nortif antenna rotators"
 license = "Apache-2.0"
 requires-python = ">=3.14"

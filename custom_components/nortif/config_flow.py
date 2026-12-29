@@ -53,6 +53,17 @@ def error_key(err: NortifApiError) -> str:
     return "unknown"
 
 
+def check_failed(err: NortifApiError) -> str:
+    """The translation key of a failed token check; logs why Nortif Control could not answer (never the token)."""
+    key = error_key(err)
+    if key in ("cannot_connect", "unknown"):
+        detail = f"HTTP {err.status}" if err.status else "no answer"
+        if err.request_id:
+            detail += f", request {err.request_id}"
+        _LOGGER.warning("Checking the Nortif token failed: %s (%s)", err, detail)
+    return key
+
+
 def station_options(stations: list[dict[str, Any]]) -> list[SelectOptionDict]:
     """Stations as select options: name and callsign."""
     options: list[SelectOptionDict] = []
@@ -105,9 +116,7 @@ class NortifConfigFlow(ConfigFlow, domain=DOMAIN):
             try:
                 self._me, self._stations = await check_token(self.hass, token)
             except NortifApiError as err:
-                errors["base"] = error_key(err)
-                if errors["base"] == "unknown":
-                    _LOGGER.warning("Checking the Nortif token failed: %s", err)
+                errors["base"] = check_failed(err)
             else:
                 taken = stations_elsewhere(self.hass)
                 free = [s for s in self._stations if str(s["id"]) not in taken]
@@ -156,7 +165,7 @@ class NortifConfigFlow(ConfigFlow, domain=DOMAIN):
             try:
                 _me, stations = await check_token(self.hass, token)
             except NortifApiError as err:
-                errors["base"] = error_key(err)
+                errors["base"] = check_failed(err)
             else:
                 ids = {str(s["id"]) for s in stations}
                 if not ids.intersection(entry.data.get(CONF_STATIONS, [])):
@@ -186,7 +195,7 @@ class NortifOptionsFlow(OptionsFlow):
         try:
             _me, stations = await check_token(self.hass, self.config_entry.data[CONF_TOKEN])
         except NortifApiError as err:
-            return self.async_abort(reason=error_key(err))
+            return self.async_abort(reason=check_failed(err))
         taken = stations_elsewhere(self.hass, self.config_entry.entry_id)
         stations = [s for s in stations if str(s["id"]) not in taken]
         if user_input is not None:

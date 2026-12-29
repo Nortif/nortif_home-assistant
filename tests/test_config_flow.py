@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pytest
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -44,12 +45,27 @@ async def test_invalid_token(hass: HomeAssistant, fake: FakeControl) -> None:
     assert result["errors"] == {"base": "invalid_auth"}
 
 
-async def test_cannot_connect(hass: HomeAssistant, fake: FakeControl) -> None:
-    """A server error shows cannot_connect."""
+async def test_cannot_connect(hass: HomeAssistant, fake: FakeControl, caplog: pytest.LogCaptureFixture) -> None:
+    """A server error shows cannot_connect and logs the status, never the token."""
     fake.state.fail_status = 503
     result = await _start(hass)
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_TOKEN: TOKEN})
     assert result["errors"] == {"base": "cannot_connect"}
+    assert "Checking the Nortif token failed: http_503 (HTTP 503)" in caplog.text
+    assert TOKEN not in caplog.text
+
+
+async def test_no_answer(
+    hass: HomeAssistant, fake: FakeControl, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    """No answer at all shows cannot_connect and logs the connection error."""
+    monkeypatch.setenv("NORTIF_API_URL", "http://127.0.0.1:9")  # nothing listens there
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_TOKEN: TOKEN})
+    assert result["errors"] == {"base": "cannot_connect"}
+    assert "Checking the Nortif token failed: Cannot reach Nortif Control (" in caplog.text
+    assert "(no answer)" in caplog.text
+    assert TOKEN not in caplog.text
 
 
 async def test_no_stations(hass: HomeAssistant, fake: FakeControl) -> None:
@@ -108,3 +124,21 @@ async def test_options_change_stations(hass: HomeAssistant, fake: FakeControl) -
     await hass.async_block_till_done()
     assert entry.data[CONF_STATIONS] == [STATION]
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_reauth_and_options_log_why(
+    hass: HomeAssistant, fake: FakeControl, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Re-authentication and the options log the reason when Nortif Control fails too."""
+    entry = MockConfigEntry(domain=DOMAIN, title="Alex", data={CONF_TOKEN: TOKEN, CONF_STATIONS: [STATION]})
+    entry.add_to_hass(hass)
+    fake.state.fail_status = 502
+    result = await entry.start_reauth_flow(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_TOKEN: TOKEN})
+    assert result["errors"] == {"base": "cannot_connect"}
+    assert caplog.text.count("(HTTP 502)") == 1
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "cannot_connect"
+    assert caplog.text.count("(HTTP 502)") == 2
+    assert TOKEN not in caplog.text
