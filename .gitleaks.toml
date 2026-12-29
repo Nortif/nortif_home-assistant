@@ -1,0 +1,7 @@
+# Gitleaks: the default rules, plus the one made-up token the tests' fake Nortif Control accepts.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up API token of the test fake (tests/fake_control.py); not a real token"
+regexes = ['''^nt_test_0123456789abcdef$''']

@@ -35,7 +35,8 @@
       "rate_limited": "Too many requests. Wait a minute and try again.",
       "no_stations": "This token cannot read any station. Create a token for at least one station.",
       "no_station_chosen": "Choose at least one station.",
-      "unknown": "Something went wrong. Try again."
+      "unknown": "Something went wrong. Try again.",
+      "stations_configured": "Every station of this token is already set up in Home Assistant with another token."
     },
     "abort": {
       "already_configured": "This token is already set up.",
@@ -60,6 +61,162 @@
       "cannot_connect": "Cannot reach Nortif Control. Check the internet connection of Home Assistant and try again.",
       "rate_limited": "Too many requests. Wait a minute and try again.",
       "unknown": "Something went wrong. Try again."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      }
+    },
+    "button": {
+      "stop": {
+        "name": "Stop"
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Preset"
+      }
+    },
+    "sensor": {
+      "azimuth_position": {
+        "name": "Azimuth"
+      },
+      "azimuth_state": {
+        "name": "Azimuth state",
+        "state": {
+          "idle": "Idle",
+          "moving_cw": "Moving clockwise",
+          "moving_ccw": "Moving counter-clockwise",
+          "stopping": "Stopping",
+          "fault": "Fault"
+        }
+      },
+      "azimuth_target": {
+        "name": "Azimuth target"
+      },
+      "elevation_position": {
+        "name": "Elevation"
+      },
+      "elevation_state": {
+        "name": "Elevation state",
+        "state": {
+          "idle": "Idle",
+          "moving_cw": "Moving clockwise",
+          "moving_ccw": "Moving counter-clockwise",
+          "stopping": "Stopping",
+          "fault": "Fault"
+        }
+      },
+      "elevation_target": {
+        "name": "Elevation target"
+      },
+      "rotator_position": {
+        "name": "{name}"
+      },
+      "rotator_state": {
+        "name": "{name} state",
+        "state": {
+          "idle": "Idle",
+          "moving_cw": "Moving clockwise",
+          "moving_ccw": "Moving counter-clockwise",
+          "stopping": "Stopping",
+          "fault": "Fault"
+        }
+      },
+      "rotator_target": {
+        "name": "{name} target"
+      }
+    }
+  },
+  "services": {
+    "rotate": {
+      "name": "Rotate",
+      "description": "Turns the antenna of a Drive to an azimuth, an elevation or both. Moves sent in quick succession are combined: the latest one wins.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "The Drive to move."
+        },
+        "azimuth": {
+          "name": "Azimuth",
+          "description": "Heading in degrees from north (0–360)."
+        },
+        "elevation": {
+          "name": "Elevation",
+          "description": "Degrees above the horizon."
+        }
+      }
+    },
+    "goto_preset": {
+      "name": "Go to preset",
+      "description": "Sends the antenna of a Drive to one of its presets.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "The Drive to move."
+        },
+        "preset": {
+          "name": "Preset",
+          "description": "Name of the preset, as in Nortif Control."
+        }
+      }
+    },
+    "stop": {
+      "name": "Stop",
+      "description": "Stops every rotator of a Drive at once.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "The Drive to move."
+        }
+      }
+    },
+    "clear_fault": {
+      "name": "Clear fault",
+      "description": "Clears the fault of the Drive's rotators so they can move again.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "The Drive to move."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "forbidden": {
+      "message": "This API token cannot move the antenna. Create a token with Read and control access for this station."
+    },
+    "invalid_auth": {
+      "message": "The API token no longer works. Home Assistant asks for a new one."
+    },
+    "device_offline": {
+      "message": "The Drive is offline."
+    },
+    "rate_limited": {
+      "message": "Too many commands. Wait a moment and try again."
+    },
+    "command_refused": {
+      "message": "Nortif Control refused the command ({code}): {message}"
+    },
+    "unknown_device": {
+      "message": "This device is not a Drive of a station set up in Home Assistant."
+    },
+    "unknown_preset": {
+      "message": "The Drive has no preset called {preset}."
+    },
+    "no_azimuth": {
+      "message": "This Drive has no azimuth rotator."
+    },
+    "no_elevation": {
+      "message": "This Drive has no elevation rotator."
+    },
+    "bad_elevation": {
+      "message": "The elevation must be between 0° and 180°."
+    },
+    "no_target": {
+      "message": "Give an azimuth, an elevation or both."
     }
   }
 }

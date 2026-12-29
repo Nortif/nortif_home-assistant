@@ -1,0 +1,51 @@
+rotate:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: nortif
+    azimuth:
+      example: 120
+      selector:
+        number:
+          min: 0
+          max: 360
+          step: 0.1
+          unit_of_measurement: "°"
+          mode: box
+    elevation:
+      example: 30
+      selector:
+        number:
+          min: 0
+          max: 180
+          step: 0.1
+          unit_of_measurement: "°"
+          mode: box
+goto_preset:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: nortif
+    preset:
+      required: true
+      example: Europe
+      selector:
+        text:
+stop:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: nortif
+clear_fault:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: nortif

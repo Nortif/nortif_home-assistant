@@ -1,0 +1,27 @@
+{
+  "entity": {
+    "sensor": {
+      "azimuth_position": { "default": "mdi:compass-outline" },
+      "azimuth_state": { "default": "mdi:rotate-right" },
+      "azimuth_target": { "default": "mdi:target" },
+      "elevation_position": { "default": "mdi:angle-acute" },
+      "elevation_state": { "default": "mdi:rotate-right" },
+      "elevation_target": { "default": "mdi:target" },
+      "rotator_position": { "default": "mdi:rotate-360" },
+      "rotator_state": { "default": "mdi:rotate-right" },
+      "rotator_target": { "default": "mdi:target" }
+    },
+    "select": {
+      "preset": { "default": "mdi:bookmark-outline" }
+    },
+    "button": {
+      "stop": { "default": "mdi:stop-circle-outline" }
+    }
+  },
+  "services": {
+    "rotate": { "service": "mdi:compass-outline" },
+    "goto_preset": { "service": "mdi:bookmark-outline" },
+    "stop": { "service": "mdi:stop-circle-outline" },
+    "clear_fault": { "service": "mdi:alert-remove-outline" }
+  }
+}

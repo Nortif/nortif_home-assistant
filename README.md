@@ -68,6 +68,42 @@ Or by hand:
 
 Each Nortif Drive becomes a device with its rotators. The antenna card is added to your dashboards automatically: edit a dashboard, choose **Add card** and pick **Nortif antenna**.
 
+## Entities
+
+Every Drive gets these entities. Rotators are named by their role in Nortif Control: **Azimuth** and **Elevation**, or the rotator's own name when a Drive has two rotators with the same role.
+
+| Entity                           | Shows                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| Azimuth, Elevation               | Position of the rotator, in degrees                                                           |
+| Azimuth state, Elevation state   | Idle, moving clockwise, moving counter-clockwise, stopping or fault                           |
+| Azimuth target, Elevation target | Where the rotator is going; unknown while it is idle                                          |
+| Preset                           | The Drive's presets. Choose one to send the antenna there; shows the preset the antenna is at |
+| Stop                             | Stops every rotator of the Drive                                                              |
+| Online                           | Whether the Drive is connected to Nortif Control                                              |
+
+While a Drive is offline, its entities except **Online** are unavailable.
+
+## Actions
+
+| Action               | Does                                                                |
+| -------------------- | ------------------------------------------------------------------- |
+| `nortif.rotate`      | Turns the antenna to an `azimuth` (0–360°), an `elevation`, or both |
+| `nortif.goto_preset` | Sends the antenna to a `preset`, by its name or ID                  |
+| `nortif.stop`        | Stops every rotator of the Drive at once                            |
+| `nortif.clear_fault` | Clears the fault of the Drive's rotators                            |
+
+Each action takes the Drive as `device_id`. Moves sent in quick succession are combined, and the latest one wins; **Stop** always goes first. For example, to point the antenna at a satellite pass from an automation:
+
+```yaml
+action: nortif.rotate
+data:
+  device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+  azimuth: 135
+  elevation: 25
+```
+
+Moving the antenna needs a token with **Read and control** access. With a **Read only** token, the entities work and the actions answer that the token cannot move the antenna.
+
 ## Privacy and limits
 
 - Home Assistant talks only to the Nortif Control API, over HTTPS. Your token is kept in Home Assistant's storage and never written to logs.

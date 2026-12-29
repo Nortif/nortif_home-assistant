@@ -68,6 +68,8 @@ class FakeState:
     next_429: int = 0
     retry_after_s: int = 1
     fail_status: int | None = None  # answer every request with this status
+    command_fail: tuple[int, str] | None = None  # answer commands with this status and code
+    targets_supported: bool = True  # Drive firmware 0.1.54 or later: rotate with targets
 
     def telemetry(self) -> dict[str, Any]:
         """Telemetry of both rotators."""
@@ -185,7 +187,11 @@ class FakeControl:
             if s.next_429 > 0:
                 s.next_429 -= 1
                 return self._problem(429, "too_many_requests", {"Retry-After": str(s.retry_after_s)})
+            if s.command_fail is not None:
+                return self._problem(*s.command_fail)
             body = await request.json()
+            if not s.targets_supported and "targets" in (body.get("args") or {}):
+                return self._problem(409, "conflict")
             s.commands.append({"body": body, "key": request.headers.get("Idempotency-Key")})
             command = {
                 "id": str(uuid.uuid4()),

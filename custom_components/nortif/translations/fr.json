@@ -35,7 +35,8 @@
       "rate_limited": "Trop de requêtes. Attendez une minute et réessayez.",
       "no_stations": "Ce jeton ne peut lire aucune station. Créez un jeton pour au moins une station.",
       "no_station_chosen": "Choisissez au moins une station.",
-      "unknown": "Une erreur s’est produite. Réessayez."
+      "unknown": "Une erreur s’est produite. Réessayez.",
+      "stations_configured": "Toutes les stations de ce jeton sont déjà configurées dans Home Assistant avec un autre jeton."
     },
     "abort": {
       "already_configured": "Ce jeton est déjà configuré.",
@@ -60,6 +61,162 @@
       "cannot_connect": "Impossible de joindre Nortif Control. Vérifiez la connexion internet de Home Assistant et réessayez.",
       "rate_limited": "Trop de requêtes. Attendez une minute et réessayez.",
       "unknown": "Une erreur s’est produite. Réessayez."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "En ligne"
+      }
+    },
+    "button": {
+      "stop": {
+        "name": "Arrêt"
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Préréglage"
+      }
+    },
+    "sensor": {
+      "azimuth_position": {
+        "name": "Azimut"
+      },
+      "azimuth_state": {
+        "name": "État de l’azimut",
+        "state": {
+          "idle": "À l’arrêt",
+          "moving_cw": "Rotation horaire",
+          "moving_ccw": "Rotation antihoraire",
+          "stopping": "Arrêt en cours",
+          "fault": "Défaut"
+        }
+      },
+      "azimuth_target": {
+        "name": "Cible d’azimut"
+      },
+      "elevation_position": {
+        "name": "Élévation"
+      },
+      "elevation_state": {
+        "name": "État de l’élévation",
+        "state": {
+          "idle": "À l’arrêt",
+          "moving_cw": "Rotation horaire",
+          "moving_ccw": "Rotation antihoraire",
+          "stopping": "Arrêt en cours",
+          "fault": "Défaut"
+        }
+      },
+      "elevation_target": {
+        "name": "Cible d’élévation"
+      },
+      "rotator_position": {
+        "name": "{name}"
+      },
+      "rotator_state": {
+        "name": "État de {name}",
+        "state": {
+          "idle": "À l’arrêt",
+          "moving_cw": "Rotation horaire",
+          "moving_ccw": "Rotation antihoraire",
+          "stopping": "Arrêt en cours",
+          "fault": "Défaut"
+        }
+      },
+      "rotator_target": {
+        "name": "Cible de {name}"
+      }
+    }
+  },
+  "services": {
+    "rotate": {
+      "name": "Tourner",
+      "description": "Tourne l’antenne d’un Drive vers un azimut, une élévation ou les deux. Les déplacements envoyés coup sur coup sont regroupés : le dernier l’emporte.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "Le Drive à déplacer."
+        },
+        "azimuth": {
+          "name": "Azimut",
+          "description": "Cap en degrés depuis le nord (0–360)."
+        },
+        "elevation": {
+          "name": "Élévation",
+          "description": "Degrés au-dessus de l’horizon."
+        }
+      }
+    },
+    "goto_preset": {
+      "name": "Aller à un préréglage",
+      "description": "Envoie l’antenne d’un Drive vers l’un de ses préréglages.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "Le Drive à déplacer."
+        },
+        "preset": {
+          "name": "Préréglage",
+          "description": "Nom du préréglage, comme dans Nortif Control."
+        }
+      }
+    },
+    "stop": {
+      "name": "Arrêt",
+      "description": "Arrête immédiatement tous les rotors d’un Drive.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "Le Drive à déplacer."
+        }
+      }
+    },
+    "clear_fault": {
+      "name": "Effacer le défaut",
+      "description": "Efface le défaut des rotors du Drive pour qu’ils puissent de nouveau bouger.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "Le Drive à déplacer."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "forbidden": {
+      "message": "Ce jeton d’API ne peut pas déplacer l’antenne. Créez un jeton avec l’accès Lecture et commande pour cette station."
+    },
+    "invalid_auth": {
+      "message": "Le jeton d’API ne fonctionne plus. Home Assistant vous en demande un nouveau."
+    },
+    "device_offline": {
+      "message": "Le Drive est hors ligne."
+    },
+    "rate_limited": {
+      "message": "Trop de commandes. Patientez un instant et réessayez."
+    },
+    "command_refused": {
+      "message": "Nortif Control a refusé la commande ({code}) : {message}"
+    },
+    "unknown_device": {
+      "message": "Cet appareil n’est pas un Drive d’une station configurée dans Home Assistant."
+    },
+    "unknown_preset": {
+      "message": "Le Drive n’a aucun préréglage nommé {preset}."
+    },
+    "no_azimuth": {
+      "message": "Ce Drive n’a pas de rotor d’azimut."
+    },
+    "no_elevation": {
+      "message": "Ce Drive n’a pas de rotor d’élévation."
+    },
+    "bad_elevation": {
+      "message": "L’élévation doit être comprise entre 0° et 180°."
+    },
+    "no_target": {
+      "message": "Indiquez un azimut, une élévation ou les deux."
     }
   }
 }

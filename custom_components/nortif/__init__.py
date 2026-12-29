@@ -2,40 +2,29 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
 from .api import NortifClient
 from .config_flow import user_agent
 from .const import CONF_STATIONS, CONF_TOKEN, DOMAIN
-from .coordinator import NortifStationCoordinator
+from .coordinator import NortifConfigEntry, NortifRuntimeData, NortifStationCoordinator
+from .services import async_setup_services
 
 # Set up from the UI only (Settings > Devices & services), never from configuration.yaml.
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
-PLATFORMS: list[Platform] = []
-
-
-@dataclass(slots=True)
-class NortifRuntimeData:
-    """What one config entry holds while it is loaded."""
-
-    client: NortifClient
-    stations: dict[str, NortifStationCoordinator]
-
-
-type NortifConfigEntry = ConfigEntry[NortifRuntimeData]
+PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SELECT, Platform.SENSOR]
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Set up the integration."""
+    """Register the actions."""
+    async_setup_services(hass)
     return True
 
 
@@ -72,3 +61,15 @@ async def async_unload_entry(hass: HomeAssistant, entry: NortifConfigEntry) -> b
 async def _async_reload(hass: HomeAssistant, entry: NortifConfigEntry) -> None:
     """Stations changed in the options: load again."""
     await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant, entry: NortifConfigEntry, device: dr.DeviceEntry
+) -> bool:
+    """A device can be removed once its Drive is no longer in any chosen station."""
+    return not any(
+        ident in coordinator.data.drives
+        for domain, ident in device.identifiers
+        if domain == DOMAIN
+        for coordinator in entry.runtime_data.stations.values()
+    )

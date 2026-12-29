@@ -35,7 +35,8 @@
       "rate_limited": "Troppe richieste. Attendi un minuto e riprova.",
       "no_stations": "Questo token non può leggere nessuna stazione. Crea un token per almeno una stazione.",
       "no_station_chosen": "Scegli almeno una stazione.",
-      "unknown": "Qualcosa è andato storto. Riprova."
+      "unknown": "Qualcosa è andato storto. Riprova.",
+      "stations_configured": "Tutte le stazioni di questo token sono già configurate in Home Assistant con un altro token."
     },
     "abort": {
       "already_configured": "Questo token è già configurato.",
@@ -60,6 +61,162 @@
       "cannot_connect": "Impossibile raggiungere Nortif Control. Verifica la connessione internet di Home Assistant e riprova.",
       "rate_limited": "Troppe richieste. Attendi un minuto e riprova.",
       "unknown": "Qualcosa è andato storto. Riprova."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      }
+    },
+    "button": {
+      "stop": {
+        "name": "Ferma"
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Preset"
+      }
+    },
+    "sensor": {
+      "azimuth_position": {
+        "name": "Azimut"
+      },
+      "azimuth_state": {
+        "name": "Stato azimut",
+        "state": {
+          "idle": "Fermo",
+          "moving_cw": "In movimento orario",
+          "moving_ccw": "In movimento antiorario",
+          "stopping": "In arresto",
+          "fault": "Guasto"
+        }
+      },
+      "azimuth_target": {
+        "name": "Obiettivo azimut"
+      },
+      "elevation_position": {
+        "name": "Elevazione"
+      },
+      "elevation_state": {
+        "name": "Stato elevazione",
+        "state": {
+          "idle": "Fermo",
+          "moving_cw": "In movimento orario",
+          "moving_ccw": "In movimento antiorario",
+          "stopping": "In arresto",
+          "fault": "Guasto"
+        }
+      },
+      "elevation_target": {
+        "name": "Obiettivo elevazione"
+      },
+      "rotator_position": {
+        "name": "{name}"
+      },
+      "rotator_state": {
+        "name": "Stato {name}",
+        "state": {
+          "idle": "Fermo",
+          "moving_cw": "In movimento orario",
+          "moving_ccw": "In movimento antiorario",
+          "stopping": "In arresto",
+          "fault": "Guasto"
+        }
+      },
+      "rotator_target": {
+        "name": "Obiettivo {name}"
+      }
+    }
+  },
+  "services": {
+    "rotate": {
+      "name": "Ruota",
+      "description": "Ruota l’antenna di un Drive verso un azimut, un’elevazione o entrambi. I movimenti inviati in rapida successione vengono uniti: vince l’ultimo.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "Il Drive da muovere."
+        },
+        "azimuth": {
+          "name": "Azimut",
+          "description": "Direzione in gradi dal nord (0–360)."
+        },
+        "elevation": {
+          "name": "Elevazione",
+          "description": "Gradi sopra l’orizzonte."
+        }
+      }
+    },
+    "goto_preset": {
+      "name": "Vai a un preset",
+      "description": "Porta l’antenna di un Drive a uno dei suoi preset.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "Il Drive da muovere."
+        },
+        "preset": {
+          "name": "Preset",
+          "description": "Nome del preset, come in Nortif Control."
+        }
+      }
+    },
+    "stop": {
+      "name": "Ferma",
+      "description": "Ferma subito tutti i rotori di un Drive.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "Il Drive da muovere."
+        }
+      }
+    },
+    "clear_fault": {
+      "name": "Azzera il guasto",
+      "description": "Azzera il guasto dei rotori del Drive perché possano muoversi di nuovo.",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "Il Drive da muovere."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "forbidden": {
+      "message": "Questo token API non può muovere l’antenna. Crea un token con accesso Lettura e controllo per questa stazione."
+    },
+    "invalid_auth": {
+      "message": "Il token API non funziona più. Home Assistant te ne chiede uno nuovo."
+    },
+    "device_offline": {
+      "message": "Il Drive è offline."
+    },
+    "rate_limited": {
+      "message": "Troppi comandi. Attendi un momento e riprova."
+    },
+    "command_refused": {
+      "message": "Nortif Control ha rifiutato il comando ({code}): {message}"
+    },
+    "unknown_device": {
+      "message": "Questo dispositivo non è un Drive di una stazione configurata in Home Assistant."
+    },
+    "unknown_preset": {
+      "message": "Il Drive non ha nessun preset chiamato {preset}."
+    },
+    "no_azimuth": {
+      "message": "Questo Drive non ha un rotore di azimut."
+    },
+    "no_elevation": {
+      "message": "Questo Drive non ha un rotore di elevazione."
+    },
+    "bad_elevation": {
+      "message": "L’elevazione deve essere tra 0° e 180°."
+    },
+    "no_target": {
+      "message": "Indica un azimut, un’elevazione o entrambi."
     }
   }
 }

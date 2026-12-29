@@ -35,7 +35,8 @@
       "rate_limited": "リクエストが多すぎます。1 分待ってから、もう一度お試しください。",
       "no_stations": "このトークンで読めるステーションがありません。少なくとも 1 つのステーションのトークンを作成してください。",
       "no_station_chosen": "少なくとも 1 つのステーションを選んでください。",
-      "unknown": "問題が発生しました。もう一度お試しください。"
+      "unknown": "問題が発生しました。もう一度お試しください。",
+      "stations_configured": "このトークンのステーションはすべて、別のトークンで Home Assistant に設定済みです。"
     },
     "abort": {
       "already_configured": "このトークンはすでに設定されています。",
@@ -60,6 +61,162 @@
       "cannot_connect": "Nortif Control に接続できません。Home Assistant のインターネット接続を確認して、もう一度お試しください。",
       "rate_limited": "リクエストが多すぎます。1 分待ってから、もう一度お試しください。",
       "unknown": "問題が発生しました。もう一度お試しください。"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "オンライン"
+      }
+    },
+    "button": {
+      "stop": {
+        "name": "停止"
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "プリセット"
+      }
+    },
+    "sensor": {
+      "azimuth_position": {
+        "name": "方位角"
+      },
+      "azimuth_state": {
+        "name": "方位角の状態",
+        "state": {
+          "idle": "停止中",
+          "moving_cw": "時計回りに移動中",
+          "moving_ccw": "反時計回りに移動中",
+          "stopping": "停止処理中",
+          "fault": "故障"
+        }
+      },
+      "azimuth_target": {
+        "name": "方位角のターゲット"
+      },
+      "elevation_position": {
+        "name": "仰角"
+      },
+      "elevation_state": {
+        "name": "仰角の状態",
+        "state": {
+          "idle": "停止中",
+          "moving_cw": "時計回りに移動中",
+          "moving_ccw": "反時計回りに移動中",
+          "stopping": "停止処理中",
+          "fault": "故障"
+        }
+      },
+      "elevation_target": {
+        "name": "仰角のターゲット"
+      },
+      "rotator_position": {
+        "name": "{name}"
+      },
+      "rotator_state": {
+        "name": "{name}の状態",
+        "state": {
+          "idle": "停止中",
+          "moving_cw": "時計回りに移動中",
+          "moving_ccw": "反時計回りに移動中",
+          "stopping": "停止処理中",
+          "fault": "故障"
+        }
+      },
+      "rotator_target": {
+        "name": "{name}のターゲット"
+      }
+    }
+  },
+  "services": {
+    "rotate": {
+      "name": "回転",
+      "description": "Drive のアンテナを方位角、仰角、またはその両方に向けます。続けて送った移動はまとめられ、最後の移動が優先されます。",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "動かす Drive です。"
+        },
+        "azimuth": {
+          "name": "方位角",
+          "description": "北からの角度（0〜360°）です。"
+        },
+        "elevation": {
+          "name": "仰角",
+          "description": "水平線からの角度です。"
+        }
+      }
+    },
+    "goto_preset": {
+      "name": "プリセットへ移動",
+      "description": "Drive のアンテナをプリセットの位置へ動かします。",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "動かす Drive です。"
+        },
+        "preset": {
+          "name": "プリセット",
+          "description": "Nortif Control でのプリセット名です。"
+        }
+      }
+    },
+    "stop": {
+      "name": "停止",
+      "description": "Drive のすべてのローテーターをすぐに停止します。",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "動かす Drive です。"
+        }
+      }
+    },
+    "clear_fault": {
+      "name": "故障を解除",
+      "description": "Drive のローテーターの故障を解除し、再び動かせるようにします。",
+      "fields": {
+        "device_id": {
+          "name": "Drive",
+          "description": "動かす Drive です。"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "forbidden": {
+      "message": "この API トークンではアンテナを動かせません。このステーションに **閲覧と操作** アクセスのトークンを作成してください。"
+    },
+    "invalid_auth": {
+      "message": "API トークンが使えなくなりました。Home Assistant が新しいトークンを求めます。"
+    },
+    "device_offline": {
+      "message": "Drive はオフラインです。"
+    },
+    "rate_limited": {
+      "message": "コマンドが多すぎます。しばらく待ってから、もう一度お試しください。"
+    },
+    "command_refused": {
+      "message": "Nortif Control がコマンドを拒否しました（{code}）：{message}"
+    },
+    "unknown_device": {
+      "message": "このデバイスは、Home Assistant に設定されたステーションの Drive ではありません。"
+    },
+    "unknown_preset": {
+      "message": "Drive に「{preset}」というプリセットはありません。"
+    },
+    "no_azimuth": {
+      "message": "この Drive には方位角のローテーターがありません。"
+    },
+    "no_elevation": {
+      "message": "この Drive には仰角のローテーターがありません。"
+    },
+    "bad_elevation": {
+      "message": "仰角は 0°〜180° の範囲で指定してください。"
+    },
+    "no_target": {
+      "message": "方位角、仰角、またはその両方を指定してください。"
     }
   }
 }

@@ -11,9 +11,11 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import NortifApiError, NortifClient
+from .commands import DriveCommander
 from .const import DOMAIN, FALLBACK_INTERVAL
 from .live import STOPPED_STATES, LinkState, StationStream
 
@@ -99,6 +101,14 @@ class NortifStationCoordinator(DataUpdateCoordinator[StationData]):
         self.stream = StationStream(client, station_id, self._on_event, self._on_link)
         self._loaded = False
         self._reloads: dict[str, asyncio.TimerHandle] = {}
+        self._commanders: dict[str, DriveCommander] = {}
+
+    def commander(self, drive_id: str) -> DriveCommander:
+        """The command sender of one Drive of the station (one shaper per Drive)."""
+        commander = self._commanders.get(drive_id)
+        if commander is None:
+            commander = self._commanders[drive_id] = DriveCommander(self.hass, self, drive_id)
+        return commander
 
     # ------------------------------------------------------------------------------------------- loading and polling
 
@@ -164,6 +174,9 @@ class NortifStationCoordinator(DataUpdateCoordinator[StationData]):
         for handle in self._reloads.values():
             handle.cancel()
         self._reloads.clear()
+        for commander in self._commanders.values():
+            commander.close()
+        self._commanders.clear()
         await self.stream.stop()
         await super().async_shutdown()
 
@@ -193,6 +206,7 @@ class NortifStationCoordinator(DataUpdateCoordinator[StationData]):
         drive = self.data.drives.get(device_id)
         if event == "removed":
             if self.data.drives.pop(device_id, None) is not None:
+                self._remove_device(device_id)
                 self.async_set_updated_data(self.data)
             return
         if drive is None:
@@ -218,6 +232,17 @@ class NortifStationCoordinator(DataUpdateCoordinator[StationData]):
         self.async_set_updated_data(self.data)
 
     @callback
+    def _remove_device(self, drive_id: str) -> None:
+        """A Drive left the station: remove its device (and entities) from this config entry."""
+        commander = self._commanders.pop(drive_id, None)
+        if commander is not None:
+            commander.close()
+        registry = dr.async_get(self.hass)
+        device = registry.async_get_device_by_identifier((DOMAIN, drive_id), self.config_entry.entry_id)
+        if device is not None:
+            registry.async_remove_device(device.id)
+
+    @callback
     def _schedule_reload(self, key: str) -> None:
         """Read a Drive's detail (or the whole station) again, at most once per second."""
         if key in self._reloads:
@@ -240,6 +265,8 @@ class NortifStationCoordinator(DataUpdateCoordinator[StationData]):
                     old = self.data.drives.get(drive_id)
                     if old is not None and old.last_command is not None:
                         drive.last_command = old.last_command
+                for gone in set(self.data.drives) - set(fresh.drives):
+                    self._remove_device(gone)
                 self.async_set_updated_data(fresh)
                 return
             drive = self.data.drives.get(key)
@@ -248,3 +275,14 @@ class NortifStationCoordinator(DataUpdateCoordinator[StationData]):
                 self.async_set_updated_data(self.data)
         except NortifApiError as err:
             _LOGGER.debug("Reloading %s of station %s failed: %s", key, self.station_id, err)
+
+
+@dataclass(slots=True)
+class NortifRuntimeData:
+    """What one config entry holds while it is loaded."""
+
+    client: NortifClient
+    stations: dict[str, NortifStationCoordinator]
+
+
+type NortifConfigEntry = ConfigEntry[NortifRuntimeData]

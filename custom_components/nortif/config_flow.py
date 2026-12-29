@@ -64,6 +64,16 @@ def station_options(stations: list[dict[str, Any]]) -> list[SelectOptionDict]:
     return options
 
 
+def stations_elsewhere(hass: HomeAssistant, entry_id: str | None = None) -> set[str]:
+    """Stations another config entry (another token) already shows: a station appears once."""
+    return {
+        station
+        for entry in hass.config_entries.async_entries(DOMAIN)
+        if entry.entry_id != entry_id
+        for station in entry.data.get(CONF_STATIONS, [])
+    }
+
+
 def stations_schema(stations: list[dict[str, Any]], default: list[str]) -> vol.Schema:
     """A multi-select of the stations."""
     return vol.Schema(
@@ -99,9 +109,14 @@ class NortifConfigFlow(ConfigFlow, domain=DOMAIN):
                 if errors["base"] == "unknown":
                     _LOGGER.warning("Checking the Nortif token failed: %s", err)
             else:
+                taken = stations_elsewhere(self.hass)
+                free = [s for s in self._stations if str(s["id"]) not in taken]
                 if not self._stations:
                     errors["base"] = "no_stations"
+                elif not free:
+                    errors["base"] = "stations_configured"
                 else:
+                    self._stations = free
                     self._token = token
                     return await self.async_step_stations()
         return self.async_show_form(
@@ -172,6 +187,8 @@ class NortifOptionsFlow(OptionsFlow):
             _me, stations = await check_token(self.hass, self.config_entry.data[CONF_TOKEN])
         except NortifApiError as err:
             return self.async_abort(reason=error_key(err))
+        taken = stations_elsewhere(self.hass, self.config_entry.entry_id)
+        stations = [s for s in stations if str(s["id"]) not in taken]
         if user_input is not None:
             chosen = [s for s in user_input[CONF_STATIONS] if any(st["id"] == s for st in stations)]
             if chosen:

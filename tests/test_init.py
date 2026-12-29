@@ -2,33 +2,16 @@
 
 from __future__ import annotations
 
-import asyncio
-from collections.abc import Callable
-
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.nortif.const import CONF_STATIONS, CONF_TOKEN, DOMAIN
+from custom_components.nortif.const import DOMAIN
 from custom_components.nortif.live import LinkState
 
-from .fake_control import DRIVE, STATION, TOKEN, FakeControl
-
-
-async def until(check: Callable[[], bool], timeout: float = 5.0) -> None:
-    """Wait until `check` is true."""
-    async with asyncio.timeout(timeout):
-        while not check():
-            await asyncio.sleep(0.02)
-
-
-async def _setup(hass: HomeAssistant, token: str = TOKEN) -> MockConfigEntry:
-    entry = MockConfigEntry(domain=DOMAIN, title="Alex", data={CONF_TOKEN: token, CONF_STATIONS: [STATION]})
-    entry.add_to_hass(hass)
-    await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    return entry
+from .common import setup_entry as _setup
+from .common import until
+from .fake_control import DRIVE, STATION, FakeControl
 
 
 async def test_setup_component(hass: HomeAssistant) -> None:

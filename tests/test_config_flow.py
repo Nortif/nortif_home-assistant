@@ -69,6 +69,14 @@ async def test_same_token_twice(hass: HomeAssistant, fake: FakeControl) -> None:
     assert result["reason"] == "already_configured"
 
 
+async def test_station_with_another_token(hass: HomeAssistant, fake: FakeControl) -> None:
+    """A station another token already shows is not offered again (its entities would clash)."""
+    MockConfigEntry(domain=DOMAIN, data={CONF_TOKEN: "nt_other", CONF_STATIONS: [STATION]}).add_to_hass(hass)
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_TOKEN: TOKEN})
+    assert result["errors"] == {"base": "stations_configured"}
+
+
 async def test_reauth(hass: HomeAssistant, fake: FakeControl) -> None:
     """A revoked token asks for a new one; a valid new token is stored."""
     entry = MockConfigEntry(domain=DOMAIN, title="Alex", data={CONF_TOKEN: "nt_old", CONF_STATIONS: [STATION]})
