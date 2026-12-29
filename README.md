@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-on-dark.svg">
-    <img src="docs/images/logo-on-light.svg" alt="Nortif" width="260">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/logo-on-dark.svg">
+    <img src="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/logo-on-light.svg" alt="Nortif" width="260">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5?style=for-the-badge" alt="HACS Custom"></a>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Nortif&repository=nortif_home-assistant&category=integration"><img src="https://img.shields.io/badge/Marketplace-custom%20repository-41BDF5?style=for-the-badge" alt="Marketplace custom repository"></a>
   <a href="https://github.com/Nortif/nortif_home-assistant/releases"><img src="https://img.shields.io/github/v/release/Nortif/nortif_home-assistant?style=for-the-badge&color=01A0E9" alt="Release"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.10%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2026.10 or later">
   <br>
@@ -24,6 +24,13 @@
 
 > [!NOTE]
 > **In development.** The first release is not out yet. This page describes what the integration will do; install it once a release appears on the [Releases](https://github.com/Nortif/nortif_home-assistant/releases) page.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/card-dark.webp">
+    <img src="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/card-light.webp" alt="The Nortif antenna card: the antenna on its way from 212° to 300° on a polar map centred on the station, the elevation gauge, a red Stop button and the presets" width="380">
+  </picture>
+</p>
 
 ## What you get
 
@@ -42,16 +49,18 @@
 
 ## Install
 
-### With HACS (recommended)
+### From the Marketplace (recommended)
 
-[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Nortif&repository=nortif_home-assistant&category=integration)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Nortif&repository=nortif_home-assistant&category=integration)
 
 Or by hand:
 
-1. In HACS, open the menu **⋮ → Custom repositories**.
-2. Add `https://github.com/Nortif/nortif_home-assistant` with the type **Integration**.
-3. Search for **Nortif**, open it and choose **Download**.
+1. Open **Settings → Marketplace**, then the menu **⋮ → Custom repositories**.
+2. Paste `https://github.com/Nortif/nortif_home-assistant` in **GitHub link** and choose the type **Integration**. The first time, the Marketplace asks you to connect GitHub.
+3. Open **Nortif** and choose **Install**.
 4. Restart Home Assistant.
+
+On Home Assistant 2026.10, which has no Marketplace yet, the same button opens the repository in HACS: choose **Download** there, then restart.
 
 ### Manually
 
@@ -61,10 +70,20 @@ Or by hand:
 
 ## Set up
 
+> [!IMPORTANT]
+> Install Nortif and restart Home Assistant first. Before that, Home Assistant does not know the integration, and this button answers "This integration does not support configuration via the UI".
+
 [![Open your Home Assistant instance and start setting up Nortif.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nortif)
 
 1. Go to **Settings → Devices & services → Add integration** and choose **Nortif**.
 2. Paste your API token and choose your stations.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/setup-dark.webp">
+    <img src="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/setup-light.webp" alt="The dialog Connect to Nortif Control with the API token field" width="435">
+  </picture>
+</p>
 
 Each Nortif Drive becomes a device with its rotators. The antenna card is added to your dashboards automatically: edit a dashboard, choose **Add card** and pick **Nortif antenna**.
 
@@ -75,6 +94,13 @@ The **Nortif antenna** card shows a Drive like Nortif Control: the antenna (soli
 - **Point the antenna:** click or drag on the map or on the elevation gauge; the move is sent when you release.
 - **Type a bearing:** enter an azimuth, an elevation or both, and choose **Go**. While a rotator moves, the button is **Stop**.
 - **Presets:** one button per preset of the Drive; the preset the antenna is at is marked.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/editor-dark.webp">
+    <img src="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/editor-light.webp" alt="The card settings: Drive, View, Show presets and Title, next to a preview of the card" width="510">
+  </picture>
+</p>
 
 Add it from the card picker, or in YAML:
 
@@ -89,6 +115,13 @@ title: Tower # optional; the Drive's name by default
 The card follows Home Assistant's language and its light or dark theme.
 
 ## Entities
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/device-dark.webp">
+    <img src="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/device-light.webp" alt="The device Tower: firmware, the controls Preset and Stop, and the azimuth and elevation sensors" width="500">
+  </picture>
+</p>
 
 Every Drive gets these entities. Rotators are named by their role in Nortif Control: **Azimuth** and **Elevation**, or the rotator's own name when a Drive has two rotators with the same role.
 
@@ -132,6 +165,7 @@ Moving the antenna needs a token with **Read and control** access. With a **Read
 ## Support
 
 - Questions and problems: [open an issue](https://github.com/Nortif/nortif_home-assistant/issues).
+- The full guide: [Home Assistant on docs.nortif.com](https://docs.nortif.com/en/interfaces/control-api/home-assistant).
 - Nortif documentation: [docs.nortif.com](https://docs.nortif.com).
 
 ## License
