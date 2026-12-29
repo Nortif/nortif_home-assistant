@@ -2,7 +2,7 @@
 # - python:  ruff (lint and format) and the tests against Home Assistant (pytest-homeassistant-custom-component)
 # - card:    lint, type-check and build of the antenna card
 # - secrets: Gitleaks over the full git history (public repository)
-# Layout checks: validate.yml. Releases: release.yml (later).
+# Layout checks: validate.yml. Releases: release.yml.
 name: CI
 
 on:

@@ -31,6 +31,7 @@ const sim = (body) =>
   const ctx = await browser.newContext({
     viewport: { width: 1280, height: 860 },
     deviceScaleFactor: 1.5,
+    locale: 'en-US', // the login page follows the browser; the script sets each language after it
     colorScheme: 'light',
   });
   const page = await ctx.newPage();

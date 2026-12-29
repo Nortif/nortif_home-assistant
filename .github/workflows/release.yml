@@ -1,0 +1,62 @@
+# Builds nortif.zip for a published GitHub release and attaches it.
+# The Marketplace (HACS on Home Assistant 2026.10) downloads this file (hacs.json: zip_release) and unpacks it into
+# custom_components/nortif/, so the zip holds the integration's files at its root, with the built card and the brand
+# images. The tag must be v<version> of manifest.json, package.json and pyproject.toml.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+
+jobs:
+  zip:
+    name: Build and attach nortif.zip
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # upload the release asset
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The tag matches the versions
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          manifest=$(jq -r .version custom_components/nortif/manifest.json)
+          package=$(jq -r .version package.json)
+          pyproject=$(sed -n 's/^version = "\([^"]*\)".*/\1/p' pyproject.toml)
+          echo "tag $TAG, manifest $manifest, package $package, pyproject $pyproject"
+          test "$TAG" = "v$manifest" && test "$manifest" = "$package" && test "$manifest" = "$pyproject"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Enable pnpm (version from packageManager)
+        run: corepack enable pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Zip the integration
+        run: |
+          find custom_components/nortif -name __pycache__ -prune -exec rm -rf {} +
+          (cd custom_components/nortif && zip -r -X "$GITHUB_WORKSPACE/nortif.zip" .)
+          unzip -l nortif.zip
+          for f in manifest.json __init__.py brand/icon.png frontend/nortif-card.js translations/en.json; do
+            unzip -l nortif.zip "$f" > /dev/null || { echo "missing $f"; exit 1; }
+          done
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" nortif.zip --clobber --repo "$GITHUB_REPOSITORY"

@@ -1,6 +1,7 @@
 # Home Assistant and HACS validation of the repository layout.
 # - hassfest: the manifest, translations and services as Home Assistant checks them
-# - hacs:     what HACS needs to list the repository (hacs.json, README, description, topics, releases)
+# - hacs:     what HACS needs to list the repository (hacs.json, README, description, topics, releases, brand icon in
+#             custom_components/nortif/brand/); hacs/default requires it to pass with no check ignored
 name: Validate
 
 on:
@@ -33,5 +34,3 @@ jobs:
       - uses: hacs/action@d556e736723344f83838d08488c983a15381059a # 22.5.0
         with:
           category: integration
-          # The brand icon reaches home-assistant/brands with the first release.
-          ignore: brands

@@ -22,9 +22,6 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-042143?style=for-the-badge" alt="License Apache-2.0"></a>
 </p>
 
-> [!NOTE]
-> **In development.** The first release is not out yet. This page describes what the integration will do; install it once a release appears on the [Releases](https://github.com/Nortif/nortif_home-assistant/releases) page.
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nortif/nortif_home-assistant/main/docs/images/card-dark.webp">
