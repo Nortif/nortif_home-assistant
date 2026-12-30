@@ -162,7 +162,7 @@ Moving the antenna needs a token with **Read and control** access. With a **Read
 ## Support
 
 - Questions and problems: [open an issue](https://github.com/Nortif/nortif_home-assistant/issues).
-- The full guide: [Home Assistant on docs.nortif.com](https://docs.nortif.com/en/interfaces/control-api/home-assistant).
+- The full guide: [Home Assistant on docs.nortif.com](https://docs.nortif.com/en/interfaces/home-assistant).
 - Nortif documentation: [docs.nortif.com](https://docs.nortif.com).
 
 ## License
